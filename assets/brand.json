@@ -1,0 +1,11 @@
+{
+  "name": "Calyx",
+  "legal_name": "CALYX MEDICAL PRIVATE LIMITED",
+  "tagline": "EVERY PERSON, IN ONE PLACE",
+  "domain": "calyx.example",
+  "website": "calyx.example",
+  "address": "Plot 24, Sample Industrial Estate,\nPhase 2, Sample City,\nSample State – 000000",
+  "contact": "contact@calyx.example | +00 00000 00000",
+  "env_prefix": "CALYX",
+  "id_prefix": "CALYX-EMP-"
+}

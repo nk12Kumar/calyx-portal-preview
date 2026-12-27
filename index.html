@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calyx — a staff portal that takes a new company's name in two commands</title>
+<meta name="description" content="Calyx is a white-label employee and operations portal: identities, ID cards, QR badges, transfers, access control — plus sales, production, inventory, quality and service. Rebrand it with two commands." />
+<meta property="og:title" content="Calyx — employee & operations portal" />
+<meta property="og:description" content="A complete staff portal you can rename and hand to any company." />
+<meta property="og:image" content="assets/calyx-cover.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<style>
+  :root {
+    --navy: #00244B;
+    --navy-deep: #001a38;
+    --teal: #007E80;
+    --teal-bright: #0fa3a5;
+    --paper: #ffffff;
+    --wash: #f4f7f9;
+    --ink: #10202f;
+    --muted: #5b6b7c;
+    --line: #dde6ec;
+    --radius: 16px;
+    --shadow: 0 18px 50px -28px rgba(0, 26, 56, .45);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--ink);
+    background: var(--paper); line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+  .eyebrow {
+    font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 700; color: var(--teal);
+  }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 20px; height: 68px; }
+  .top img.mark { height: 26px; width: auto; }
+  .top nav { margin-left: auto; display: flex; gap: 26px; }
+  .top nav a {
+    color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
+  }
+  .top nav a:hover { color: var(--navy); }
+  .top .cta {
+    padding: 9px 16px; border-radius: 999px; background: var(--navy); color: #fff;
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .top .cta:hover { background: var(--teal); }
+  @media (max-width: 760px) { .top nav { display: none; } }
+
+  .hero {
+    position: relative; overflow: hidden;
+    background: radial-gradient(1200px 520px at 78% -12%, #0b3a63 0%, transparent 60%),
+                linear-gradient(155deg, var(--navy-deep), var(--navy) 62%, #06304f);
+    color: #fff; padding: 84px 0 72px;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -180px -320px auto;
+    width: 620px; height: 620px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.14);
+  }
+  .hero .lockup {
+    background: #fff; border-radius: 14px; padding: 18px 22px; display: inline-block;
+    box-shadow: var(--shadow); margin-bottom: 30px;
+  }
+  .hero .lockup img { height: 60px; width: auto; display: block; }
+  .hero h1 {
+    font-size: clamp(30px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.022em;
+    margin: 0 0 18px; max-width: 20ch; font-weight: 700;
+  }
+  .hero h1 em { font-style: normal; color: var(--teal-bright); }
+  .hero p.lede {
+    font-size: clamp(16px, 1.5vw, 19px); max-width: 62ch; color: #cfe0ea; margin: 0 0 30px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+  .badge {
+    font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.22); color: #dceaf2; background: rgba(255,255,255,.04);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px;
+    border-radius: 11px; text-decoration: none; font-weight: 650; font-size: 15px;
+    border: 1px solid transparent;
+  }
+  .btn.primary { background: var(--teal); color: #fff; }
+  .btn.primary:hover { background: var(--teal-bright); }
+  .btn.ghost { border-color: rgba(255,255,255,.3); color: #fff; }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
+
+  section { padding: 76px 0; }
+  section.wash { background: var(--wash); border-block: 1px solid var(--line); }
+  h2 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.018em; margin: 8px 0 14px; }
+  .sub { color: var(--muted); max-width: 68ch; margin: 0 0 38px; font-size: 16px; }
+
+  .shots { display: grid; gap: 26px; }
+  figure.shot {
+    margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  figure.shot img { width: 100%; display: block; cursor: zoom-in; }
+  figure.shot figcaption {
+    padding: 13px 18px; font-size: 13.5px; color: var(--muted);
+    border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline;
+  }
+  figure.shot figcaption b { color: var(--ink); font-weight: 650; }
+  @media (min-width: 900px) {
+    .shots.two { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 16.5px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.2px; }
+  .card .ico {
+    width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+    background: rgba(0,126,128,.1); color: var(--teal); margin-bottom: 14px; font-size: 16px;
+  }
+
+  .split { display: grid; gap: 40px; }
+  @media (min-width: 940px) { .split { grid-template-columns: 1fr 1fr; align-items: start; } }
+  pre {
+    background: #0b1f33; color: #dbe8f1; padding: 20px 22px; border-radius: 13px;
+    overflow: auto; font-size: 13px; line-height: 1.65;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    border: 1px solid #16324a; margin: 0 0 16px;
+  }
+  pre .c { color: #7d97ab; }
+  pre .k { color: #7fd4c1; }
+  pre .s { color: #f2c98a; }
+  code.inline {
+    background: #eef3f6; padding: 2px 7px; border-radius: 5px; font-size: .92em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li {
+    position: relative; padding-left: 28px; margin-bottom: 12px; color: var(--muted);
+    font-size: 14.6px;
+  }
+  ul.ticks li b { color: var(--ink); font-weight: 620; }
+  ul.ticks li::before {
+    content: "✓"; position: absolute; left: 0; top: 1px; width: 19px; height: 19px;
+    display: grid; place-items: center; border-radius: 50%;
+    background: rgba(0,126,128,.13); color: var(--teal); font-size: 11px; font-weight: 700;
+  }
+
+  .brandstrip {
+    display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
+    margin-top: 18px;
+  }
+  .brandstrip img.word { height: 40px; width: auto; }
+  .brandstrip img.tile { height: 40px; width: 40px; border-radius: 10px; }
+  .brandstrip span { font-size: 13px; color: var(--muted); }
+
+  table.stack { width: 100%; border-collapse: collapse; font-size: 14.4px; }
+  table.stack th, table.stack td {
+    text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.stack th { width: 210px; color: var(--ink); font-weight: 620; }
+  table.stack td { color: var(--muted); }
+
+  .download {
+    display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, var(--navy), #073c5f); color: #fff;
+    border-radius: 18px; padding: 32px 34px;
+  }
+  .download h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; }
+  .download p { margin: 0; color: #c8dbe7; font-size: 14.5px; max-width: 58ch; }
+  .download .btn.primary { white-space: nowrap; }
+
+  footer { padding: 44px 0 60px; color: var(--muted); font-size: 13.8px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(4, 18, 32, .88); display: none;
+    place-items: center; padding: 28px; z-index: 50; cursor: zoom-out;
+  }
+  #lightbox.on { display: grid; }
+  #lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img class="mark" src="assets/calyx-logo.svg" alt="Calyx" />
+    <nav>
+      <a href="#screens">Screens</a>
+      <a href="#what">What it does</a>
+      <a href="#rebrand">Rebranding</a>
+      <a href="#stack">Stack</a>
+      <a href="#download">Assets</a>
+    </nav>
+    <a class="cta" href="#rebrand">Two-command rebrand</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="lockup"><img src="assets/calyx-logo.svg" alt="Calyx — every person, in one place" /></div>
+    <h1>A staff portal that takes a new company's name in <em>two commands</em>.</h1>
+    <p class="lede">
+      Calyx is a complete employee and operations portal — identities, ID and visiting cards,
+      revocable QR badges, transfers, roles and audit, plus sales, production, inventory, quality,
+      service and traceability. One sign-in, one database, one design system. Every company name,
+      logo, domain and address is a placeholder you replace from a single file.
+    </p>
+    <div class="badges">
+      <span class="badge">FastAPI</span>
+      <span class="badge">React 19 + TypeScript</span>
+      <span class="badge">SQLite or PostgreSQL</span>
+      <span class="badge">96 tables</span>
+      <span class="badge">~250 source files</span>
+      <span class="badge">98 automated tests</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#screens">See the screens</a>
+      <a class="btn ghost" href="#rebrand">How rebranding works</a>
+    </div>
+  </div>
+</div>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="eyebrow">The product</div>
+    <h2>Two halves, one login</h2>
+    <p class="sub">
+      The identity side keeps the register of people and their credentials; the operations side runs
+      the work. They share sessions, roles, permissions, audit history and a single stylesheet, so
+      moving between them does not feel like changing product.
+    </p>
+    <div class="shots two">
+      <figure class="shot">
+        <img src="assets/sign-in.png" alt="Calyx sign-in screen with the placeholder wordmark" data-full="assets/sign-in.png" />
+        <figcaption><b>Sign-in</b> — the wordmark, tagline and legal name all come from the brand file.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/directory.png" alt="Employee directory with six registered identities" data-full="assets/directory.png" />
+        <figcaption><b>Employee directory</b> — permanent number, official alias, department, card state.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="what" class="wash">
+  <div class="wrap">
+    <div class="eyebrow">Capability</div>
+    <h2>What is actually built</h2>
+    <p class="sub">Not a mock-up: each of these is wired to tables, permission codes, an API route and a screen.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>Identities that do not drift</h3>
+        <p>A permanent serial, a v4 UUID and a human number, plus an allocated official email alias — never typed, never duplicated.</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>ID and visiting cards</h3>
+        <p>55 × 85 mm and 90 × 50 mm from PowerPoint templates, AI-cut portraits, drag-and-slide alignment, vector PDF and 300–1200 dpi PNG.</p>
+      </div>
+      <div class="card">
+        <div class="ico">◍</div>
+        <h3>Revocable QR badges</h3>
+        <p>One random credential per printed card, hashed at rest, verified online, with the disclosure of identity fields controlled by permission.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⇄</div>
+        <h3>Transfers with history</h3>
+        <p>Effective-dated moves, a new employee number, an identifier history and card-reissue flags — the old card cannot stay valid.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚿</div>
+        <h3>Access control that is real</h3>
+        <p>Roles are permission bundles, every route re-checks the code, MFA and live sessions are visible, and every admin action is audited.</p>
+      </div>
+      <div class="card">
+        <div class="ico">▦</div>
+        <h3>Operations, not a factory floor</h3>
+        <p>Production is a job queue — assign, time, quality-gate, pack for the transport, deliver — beside sales, purchase, inventory and service.</p>
+      </div>
+      <div class="card">
+        <div class="ico">₨</div>
+        <h3>Priced documents</h3>
+        <p>Quotations with line-level tax by place of supply, frozen on approval, revised as a new number, exported to PDF and Word.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⤓</div>
+        <h3>Backups the office can open</h3>
+        <p>One archive with a consistent database snapshot, a workbook with a sheet per table, every stored file and a checksum manifest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rebrand">
+  <div class="wrap">
+    <div class="eyebrow">White-label</div>
+    <h2>Branding is data, not code</h2>
+    <p class="sub">
+      The whole identity of this copy — wordmark, legal name, tagline, mail domain, address, contact
+      line, environment prefix and employee-number prefix — lives in one JSON file. Two scripts apply
+      it: one rewrites the tree (including the inside of the PowerPoint card templates), the other
+      redraws the artwork from real font outlines.
+    </p>
+    <div class="split">
+      <div>
+        <pre><span class="c"># brand.json — the entire identity</span>
+{
+  <span class="k">"name"</span>:        <span class="s">"Calyx"</span>,
+  <span class="k">"legal_name"</span>:  <span class="s">"CALYX MEDICAL PRIVATE LIMITED"</span>,
+  <span class="k">"tagline"</span>:     <span class="s">"EVERY PERSON, IN ONE PLACE"</span>,
+  <span class="k">"domain"</span>:      <span class="s">"calyx.example"</span>,
+  <span class="k">"env_prefix"</span>:  <span class="s">"CALYX"</span>,
+  <span class="k">"id_prefix"</span>:   <span class="s">"CALYX-EMP-"</span>
+}</pre>
+        <pre><span class="c"># apply it</span>
+python scripts/rebrand.py --brand brands/newco.json
+python scripts/make_brand_assets.py</pre>
+      </div>
+      <div>
+        <ul class="ticks">
+          <li><b>Nothing is renamed by hand.</b> One regex pass, longest match first, casing preserved — <code class="inline">CALYX_DATABASE_URL</code>, <code class="inline">calyx_session</code> and <code class="inline">CalyxPortalV8</code> all follow.</li>
+          <li><b>It reaches inside Office files.</b> A card keeps printing the old company otherwise, and nobody notices until a card is in someone's hand.</li>
+          <li><b>The artwork is drawn, not shipped.</b> Wordmark, 4K sign-in panel, favicon, PWA icons, Windows icon and the transparent print logos come from the same JSON.</li>
+          <li><b>It reports what it missed.</b> An empty leftover list is the pass condition — a half-applied rename is worse than none.</li>
+        </ul>
+        <div class="brandstrip">
+          <img class="word" src="assets/calyx-logo.svg" alt="Calyx wordmark" />
+          <img class="tile" src="assets/icon-192.png" alt="Calyx app icon" />
+          <span>Placeholder identity, generated from <code class="inline">brand.json</code></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="wash">
+  <div class="wrap">
+    <div class="eyebrow">Under the hood</div>
+    <h2>Built to run on a reception desk</h2>
+    <p class="sub">
+      The constraint that shaped every decision: a clinic or a small factory must be able to start
+      this by double-clicking a file, with no database server, no cloud account and no installer.
+    </p>
+    <table class="stack">
+      <tr><th>Backend</th><td>FastAPI, SQLAlchemy 2, opaque session tokens in the database (never JWT), Argon2id passwords, 96 tables under one schema with forward startup migrations</td></tr>
+      <tr><th>Frontend</th><td>React 19 + TypeScript + Vite, Tailwind v4 for the shell with a small hand-written design system on top of CSS variables</td></tr>
+      <tr><th>Database</th><td>SQLite on disk by default; one environment variable switches to PostgreSQL, and the suite can be pointed at either</td></tr>
+      <tr><th>Printing</th><td>Cards rendered server-side from PowerPoint templates: vector PDF, 300/600/1200 dpi PNG, editable PPTX, 3 mm bleed, QR decoded back off the export to prove it scans</td></tr>
+      <tr><th>Reach</th><td>Desktop launcher, Docker Compose, a portable one-folder Windows build, and the same UI as a PWA for phones on the same Wi-Fi</td></tr>
+      <tr><th>Tests</th><td>Two pytest suites on throwaway databases — 68 identity flows, 30 operations modules — plus a browser check for the QR scanner</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="download">
+      <div>
+        <h3>Brand kit</h3>
+        <p>
+          The placeholder wordmark (vector), the 4K sign-in panel, app icons and the
+          <code class="inline">brand.json</code> that produced them — so you can see exactly what a
+          brand swap rewrites. The working source stays private.
+        </p>
+      </div>
+      <a class="btn primary" href="download/calyx-brand-kit.zip" download>Download brand kit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Calyx is a private working copy, shown here as a preview. Placeholder branding throughout; no real customer data.</span>
+    <span>FastAPI · React · SQLite/PostgreSQL</span>
+  </div>
+</footer>
+
+<div id="lightbox"><img alt="" /></div>
+<script>
+  const box = document.getElementById('lightbox');
+  const big = box.querySelector('img');
+  document.querySelectorAll('figure.shot img').forEach((img) => {
+    img.addEventListener('click', () => {
+      big.src = img.dataset.full || img.src;
+      box.classList.add('on');
+    });
+  });
+  box.addEventListener('click', () => box.classList.remove('on'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.classList.remove('on'); });
+</script>
+</body>
+</html>
