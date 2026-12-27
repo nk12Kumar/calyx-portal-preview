@@ -143,12 +143,15 @@
   }
 
   .split { display: grid; gap: 40px; }
+  /* Grid children default to min-width:auto, so a wide code block would
+     push the whole page sideways on a phone. */
+  .split > * { min-width: 0; }
   @media (min-width: 940px) { .split { grid-template-columns: 1fr 1fr; align-items: start; } }
   pre {
     background: #0b1f33; color: #dbe8f1; padding: 20px 22px; border-radius: 13px;
     overflow: auto; font-size: 13px; line-height: 1.65;
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    border: 1px solid #16324a; margin: 0 0 16px;
+    border: 1px solid #16324a; margin: 0 0 16px; max-width: 100%;
   }
   pre .c { color: #7d97ab; }
   pre .k { color: #7fd4c1; }
