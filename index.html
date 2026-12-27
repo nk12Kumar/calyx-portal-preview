@@ -69,10 +69,24 @@
     border: 1px solid rgba(255,255,255,.14);
   }
   .hero .lockup {
-    background: #fff; border-radius: 14px; padding: 18px 22px; display: inline-block;
-    box-shadow: var(--shadow); margin-bottom: 30px;
+    background: #fff; border-radius: 14px; padding: 14px 18px; display: inline-block;
+    box-shadow: var(--shadow); margin-bottom: 28px;
   }
-  .hero .lockup img { height: 60px; width: auto; display: block; }
+  .hero .lockup img { height: 34px; width: auto; display: block; }
+  .hero-grid { display: grid; gap: 44px; align-items: center; }
+  @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.08fr .92fr; } }
+  figure.hero-shot {
+    margin: 0; border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 40px 90px -40px rgba(0,0,0,.75); border: 1px solid rgba(255,255,255,.18);
+    transform: rotate(-1.1deg);
+  }
+  figure.hero-shot img { width: 100%; display: block; }
+  figure.hero-shot figcaption {
+    padding: 10px 14px; font-size: 12.5px; color: var(--muted);
+    border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center;
+  }
+  figure.hero-shot figcaption b { color: var(--ink); font-weight: 650; }
+  @media (max-width: 999px) { figure.hero-shot { transform: none; margin-top: 8px; } }
   .hero h1 {
     font-size: clamp(30px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.022em;
     margin: 0 0 18px; max-width: 20ch; font-weight: 700;
@@ -196,7 +210,7 @@
 
 <header class="top">
   <div class="wrap">
-    <img class="mark" src="assets/calyx-logo.svg" alt="Calyx" />
+    <img class="mark" src="assets/calyx-wordmark.svg" alt="Calyx" />
     <nav>
       <a href="#screens">Screens</a>
       <a href="#what">What it does</a>
@@ -210,25 +224,33 @@
 
 <div class="hero">
   <div class="wrap">
-    <div class="lockup"><img src="assets/calyx-logo.svg" alt="Calyx — every person, in one place" /></div>
-    <h1>A staff portal that takes a new company's name in <em>two commands</em>.</h1>
-    <p class="lede">
-      Calyx is a complete employee and operations portal — identities, ID and visiting cards,
-      revocable QR badges, transfers, roles and audit, plus sales, production, inventory, quality,
-      service and traceability. One sign-in, one database, one design system. Every company name,
-      logo, domain and address is a placeholder you replace from a single file.
-    </p>
-    <div class="badges">
-      <span class="badge">FastAPI</span>
-      <span class="badge">React 19 + TypeScript</span>
-      <span class="badge">SQLite or PostgreSQL</span>
-      <span class="badge">96 tables</span>
-      <span class="badge">~250 source files</span>
-      <span class="badge">98 automated tests</span>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="#screens">See the screens</a>
-      <a class="btn ghost" href="#rebrand">How rebranding works</a>
+    <div class="hero-grid">
+      <div>
+        <div class="lockup"><img src="assets/calyx-wordmark.svg" alt="Calyx" /></div>
+        <h1>A staff portal that takes a new company's name in <em>two commands</em>.</h1>
+        <p class="lede">
+          Calyx is a complete employee and operations portal — identities, ID and visiting cards,
+          revocable QR badges, transfers, roles and audit, plus sales, production, inventory, quality,
+          service and traceability. One sign-in, one database, one design system. Every company name,
+          logo, domain and address is a placeholder you replace from a single file.
+        </p>
+        <div class="badges">
+          <span class="badge">FastAPI</span>
+          <span class="badge">React 19 + TypeScript</span>
+          <span class="badge">SQLite or PostgreSQL</span>
+          <span class="badge">96 tables</span>
+          <span class="badge">~250 source files</span>
+          <span class="badge">98 automated tests</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#screens">See the screens</a>
+          <a class="btn ghost" href="#rebrand">How rebranding works</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/sign-in.png" alt="The Calyx sign-in screen" />
+        <figcaption><b>First run</b> — wordmark, tagline and legal name driven by one JSON file.</figcaption>
+      </figure>
     </div>
   </div>
 </div>
@@ -389,7 +411,7 @@ python scripts/make_brand_assets.py</pre>
   </div>
 </footer>
 
-<div id="lightbox"><img alt="" /></div>
+<div id="lightbox"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" /></div>
 <script>
   const box = document.getElementById('lightbox');
   const big = box.querySelector('img');
